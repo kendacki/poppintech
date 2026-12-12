@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Credits } from './pages/Credits'
 import { Home } from './pages/Home'
@@ -7,8 +7,25 @@ import { Privacy } from './pages/Privacy'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const isFirstLoad = useRef(true)
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  useEffect(() => {
+    // Opening or refreshing the site always lands on the hero.
+    if (isFirstLoad.current) {
+      isFirstLoad.current = false
+      if (window.location.hash) {
+        window.history.replaceState(null, '', pathname || '/')
+      }
+      window.scrollTo(0, 0)
+      return
+    }
+
     if (!hash) {
       window.scrollTo(0, 0)
       return
