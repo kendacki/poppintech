@@ -2354,8 +2354,18 @@ html:has(.bar-docked) {
 
 .privacy-page {
   min-height: 100svh;
-  background: #ffffff;
   color: #071422;
+  background-color: #ffffff;
+  background-image: linear-gradient(#0060fa, #0060fa);
+  background-size: 100% calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 44px);
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+/* Privacy only: keep the header blue and let it read a little taller. Home hero bar stays unchanged. */
+body:has(.privacy-page) .bar:not(.bar-docked) {
+  background-color: #0060fa;
+  background-image: none;
 }
 
 .privacy-wrap {
