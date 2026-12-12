@@ -1236,17 +1236,17 @@ html:has(.bar-docked) {
   align-items: center;
   text-align: center;
   padding: 20px 14px;
-  border: 1px solid #60d010;
+  border: 1px solid #ffffff;
   border-radius: 0;
-  background: #60d010;
+  background: #ffffff;
 }
 
 .stay-band .stat-figure {
-  color: #ffffff;
+  color: #0060fa;
 }
 
 .stay-band .stat-label {
-  color: #071422;
+  color: #0060fa;
 }
 
 .reviews-band {
