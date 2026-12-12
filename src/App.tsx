@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Credits } from './pages/Credits'
 import { Home } from './pages/Home'
@@ -62,6 +63,7 @@ export function App() {
         <Route path="/credits" element={<Credits />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <SpeedInsights />
     </BrowserRouter>
   )
 }
