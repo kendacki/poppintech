@@ -461,7 +461,7 @@ export function Home() {
                 ))}
               </motion.p>
               <Reveal kind="fade">
-                <p className="slogan">Smarter technology procurement. Reliable business solutions.</p>
+                <p className="slogan">Clear advice, a readable quotation, and delivery you can follow until it arrives.</p>
               </Reveal>
             </div>
 

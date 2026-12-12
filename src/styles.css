@@ -1200,15 +1200,24 @@ html:has(.bar-docked) {
 
 .stay-lockup {
   margin: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .stay-band .watchword {
   color: #ffffff;
   max-width: 16em;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .stay-band .slogan {
   margin-top: var(--space-4);
+  margin-inline: auto;
+  max-width: 28em;
+  text-align: center;
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -1227,17 +1236,17 @@ html:has(.bar-docked) {
   align-items: center;
   text-align: center;
   padding: 20px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid #60d010;
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: #60d010;
 }
 
 .stay-band .stat-figure {
-  color: #ffffff;
+  color: #071422;
 }
 
 .stay-band .stat-label {
-  color: rgba(255, 255, 255, 0.78);
+  color: #071422;
 }
 
 .reviews-band {
