@@ -1004,6 +1004,12 @@ html:has(.bar-docked) {
   align-items: stretch;
 }
 
+.serve-visual,
+.serve-story {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
 .serve-visual {
   position: relative;
   height: var(--serve-h);

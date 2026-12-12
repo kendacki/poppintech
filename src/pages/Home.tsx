@@ -17,9 +17,11 @@ import {
   sayPhoto,
   sayStar,
   sayStars,
+  serveImage,
   servePhotoLeft,
   servePhotoRight,
   serveStory,
+  serveStoryAlt,
   specIn,
   stepAdvise,
   stepDeliver,
@@ -303,10 +305,10 @@ export function Home() {
             />
             <motion.div
               className="serve-board"
-              variants={group(reduce, 0.14)}
+              variants={group(reduce, 0.16)}
               initial="hidden"
               whileInView="show"
-              viewport={view}
+              viewport={{ once: true, amount: 0.2 }}
             >
               <motion.figure
                 className="serve-visual is-individual"
@@ -321,6 +323,8 @@ export function Home() {
                   playsInline
                   preload="auto"
                   aria-label="A person in a blue shirt"
+                  variants={pick(reduce, serveImage)}
+                  whileHover={reduce ? undefined : 'hover'}
                 />
               </motion.figure>
               <motion.article
@@ -335,7 +339,7 @@ export function Home() {
               </motion.article>
               <motion.article
                 className="serve-story is-raised is-green"
-                variants={pick(reduce, serveStory)}
+                variants={pick(reduce, serveStoryAlt)}
                 whileHover={reduce ? undefined : 'hover'}
               >
                 <motion.h3 variants={pick(reduce, riseSoft)}>Offices and organisations</motion.h3>
@@ -356,6 +360,8 @@ export function Home() {
                   playsInline
                   preload="auto"
                   aria-label="Two people working at an office desk"
+                  variants={pick(reduce, serveImage)}
+                  whileHover={reduce ? undefined : 'hover'}
                 />
               </motion.figure>
             </motion.div>

@@ -113,31 +113,58 @@ export const sayLine: Variants = {
 }
 
 export const servePhotoLeft: Variants = {
-  hidden: { opacity: 0, x: -48 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.85, ease } },
-  hover: { y: -8, transition: { duration: 0.45, ease } },
+  hidden: { opacity: 0, x: -56, y: 28, scale: 0.92, rotate: -1.5 },
+  show: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.9, ease },
+  },
+  hover: { y: -10, scale: 1.02, transition: { duration: 0.4, ease } },
 }
 
 export const servePhotoRight: Variants = {
-  hidden: { opacity: 0, x: 48 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.85, ease } },
-  hover: { y: -8, transition: { duration: 0.45, ease } },
+  hidden: { opacity: 0, x: 56, y: 28, scale: 0.92, rotate: 1.5 },
+  show: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.9, ease },
+  },
+  hover: { y: -10, scale: 1.02, transition: { duration: 0.4, ease } },
 }
 
 export const serveImage: Variants = {
-  hidden: { scale: 1.14 },
-  show: { scale: 1, transition: { duration: 1.15, ease } },
-  hover: { scale: 1.06, transition: { duration: 0.8, ease } },
+  hidden: { scale: 1.18, opacity: 0.7 },
+  show: { scale: 1, opacity: 1, transition: { duration: 1.25, ease } },
+  hover: { scale: 1.07, transition: { duration: 0.85, ease } },
 }
 
 export const serveStory: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 48, scale: 0.94 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.75, ease, staggerChildren: 0.14 },
+    scale: 1,
+    transition: { duration: 0.8, ease, staggerChildren: 0.12 },
   },
-  hover: { y: -8, transition: { duration: 0.45, ease } },
+  hover: { y: -10, transition: { duration: 0.4, ease } },
+}
+
+export const serveStoryAlt: Variants = {
+  hidden: { opacity: 0, y: 56, scale: 0.94, x: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    x: 0,
+    transition: { duration: 0.85, ease, staggerChildren: 0.12 },
+  },
+  hover: { y: -10, transition: { duration: 0.4, ease } },
 }
 
 export const stepListen: Variants = {
