@@ -83,33 +83,47 @@ export const card: Variants = {
 }
 
 export const sayCard: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 56, scale: 0.92, rotate: -1.2 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease, staggerChildren: 0.12 },
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.75, ease, staggerChildren: 0.1 },
   },
-  hover: { y: -8, transition: { duration: 0.45, ease } },
+  hover: { y: -10, scale: 1.02, transition: { duration: 0.4, ease } },
+}
+
+export const sayCardAlt: Variants = {
+  hidden: { opacity: 0, y: 56, scale: 0.92, rotate: 1.2 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.75, ease, staggerChildren: 0.1 },
+  },
+  hover: { y: -10, scale: 1.02, transition: { duration: 0.4, ease } },
 }
 
 export const sayPhoto: Variants = {
-  hidden: { scale: 1.12 },
-  show: { scale: 1, transition: { duration: 1, ease } },
+  hidden: { scale: 1.2, opacity: 0.65 },
+  show: { scale: 1, opacity: 1, transition: { duration: 1.1, ease } },
 }
 
 export const sayStars: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } },
 }
 
 export const sayStar: Variants = {
-  hidden: { opacity: 0, scale: 0.4 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.35, ease } },
+  hidden: { opacity: 0, scale: 0.2, y: 8 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.35, ease } },
 }
 
 export const sayLine: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
 }
 
 export const servePhotoLeft: Variants = {

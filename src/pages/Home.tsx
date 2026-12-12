@@ -13,6 +13,7 @@ import {
   pick,
   riseSoft,
   sayCard,
+  sayCardAlt,
   sayLine,
   sayPhoto,
   sayStar,
@@ -373,16 +374,16 @@ export function Home() {
             <BandHead title="What our clients say" />
             <motion.div
               className="reviews"
-              variants={group(reduce, 0.14)}
+              variants={group(reduce, 0.16)}
               initial="hidden"
               whileInView="show"
-              viewport={view}
+              viewport={{ once: true, amount: 0.15 }}
             >
-              {reviews.map((review) => (
+              {reviews.map((review, index) => (
                 <motion.article
                   key={review.name}
                   className="say-card"
-                  variants={pick(reduce, sayCard)}
+                  variants={pick(reduce, index % 2 === 0 ? sayCard : sayCardAlt)}
                   whileHover={reduce ? undefined : 'hover'}
                 >
                   <div className="say-photo-frame">
@@ -402,8 +403,8 @@ export function Home() {
                       aria-label="5 out of 5"
                       variants={pick(reduce, sayStars)}
                     >
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <motion.span key={index} variants={pick(reduce, sayStar)}>
+                      {Array.from({ length: 5 }, (_, starIndex) => (
+                        <motion.span key={starIndex} variants={pick(reduce, sayStar)}>
                           <Icon name="star" size="sm" />
                         </motion.span>
                       ))}
