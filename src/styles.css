@@ -74,23 +74,25 @@
 
 @media (max-width: 900px) {
   :root {
-    --gutter: 32px;
-    --grid-gap: 16px;
-    --section-y: 80px;
-    --media-h: 320px;
+    --gutter: clamp(20px, 4vw, 32px);
+    --grid-gap: clamp(12px, 2vw, 16px);
+    --section-y: clamp(56px, 8vw, 80px);
+    --media-h: clamp(240px, 42vw, 320px);
     --nav-h: 64px;
     --logo-h: 28px;
     --stat-h: 120px;
     --partner-cell-w: 148px;
+    --btn-h-md: 48px;
+    --input-h: 48px;
   }
 }
 
 @media (max-width: 720px) {
   :root {
-    --gutter: 24px;
-    --grid-gap: 12px;
-    --section-y: 48px;
-    --media-h: 200px;
+    --gutter: clamp(16px, 4.5vw, 24px);
+    --grid-gap: clamp(10px, 2.5vw, 14px);
+    --section-y: clamp(40px, 7vw, 56px);
+    --media-h: clamp(180px, 48vw, 220px);
     --nav-h: 56px;
     --logo-h: 24px;
     --stat-h: 88px;
@@ -98,20 +100,35 @@
     --partner-logo-h: 24px;
     --inset-w: 72px;
     --inset-h: 96px;
+    --btn-h-sm: 44px;
+    --btn-h-md: 44px;
+    --btn-h-lg: 48px;
+    --input-h: 44px;
+    --field-block-h: 88px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --gutter: 20px;
-    --grid-gap: 8px;
-    --section-y: 40px;
-    --media-h: 160px;
+    --gutter: clamp(14px, 4.2vw, 18px);
+    --grid-gap: 10px;
+    --section-y: clamp(32px, 6.5vw, 44px);
+    --media-h: clamp(150px, 46vw, 180px);
     --nav-h: 52px;
-    --logo-h: 20px;
+    --logo-h: 22px;
     --stat-h: 72px;
     --partner-cell-h: 56px;
     --partner-logo-h: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 14px;
+    --grid-gap: 8px;
+    --section-y: 32px;
+    --nav-h: 50px;
+    --logo-h: 20px;
   }
 }
 
@@ -1883,10 +1900,12 @@ html:has(.bar-docked) {
   .order-card {
     grid-template-columns: 1fr;
     min-height: 0;
+    border-radius: 20px;
   }
 
   .order-intro-top {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .order-pills {
@@ -1894,21 +1913,26 @@ html:has(.bar-docked) {
   }
 
   .order-portrait {
-    min-height: 200px;
+    min-height: 180px;
   }
 
   .order-portrait img {
-    max-height: 300px;
+    max-height: 280px;
   }
 
   .order-line {
     margin-top: 12px;
-    font-size: 28px;
+    font-size: clamp(24px, 6vw, 28px);
   }
 
   .order-form {
-    padding: 22px 18px 20px;
+    padding: 20px 18px 18px;
     border-top: 0;
+  }
+
+  .order-intro {
+    padding: 20px 18px 22px;
+    gap: 14px;
   }
 }
 
@@ -2363,6 +2387,20 @@ section {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  }
+
+  .bar {
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  }
+
+  .bar-inner {
+    height: var(--nav-h);
+    gap: var(--space-3);
+  }
+
   .bar-links,
   .bar-order {
     display: none;
@@ -2370,22 +2408,29 @@ section {
 
   .menu-button {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .panel {
     display: grid;
     gap: var(--space-2);
-    padding: var(--space-4) var(--gutter) var(--space-5);
+    padding:
+      var(--space-4)
+      max(var(--gutter), env(safe-area-inset-right, 0px))
+      max(var(--space-5), env(safe-area-inset-bottom, 0px))
+      max(var(--gutter), env(safe-area-inset-left, 0px));
     background: #0060fa;
     border-bottom: none;
   }
 
   .panel a {
-    height: var(--btn-h-md);
+    min-height: 44px;
+    height: auto;
     display: flex;
     align-items: center;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 20px;
     font-weight: 500;
     color: #ffffff;
@@ -2393,27 +2438,29 @@ section {
 
   .panel .btn {
     width: 100%;
+    min-height: 48px;
   }
 
   .hero {
     align-items: flex-start;
     min-height: 0;
     padding-bottom: var(--space-6);
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + var(--space-4));
   }
 
   .hero h1 {
-    font-size: 56px;
-    line-height: 60px;
+    font-size: clamp(40px, 7vw, 56px);
+    line-height: 1.08;
   }
 
   .title {
-    font-size: 32px;
-    line-height: 36px;
+    font-size: clamp(26px, 4.2vw, 32px);
+    line-height: 1.15;
   }
 
   .card-title {
-    font-size: 22px;
-    line-height: 28px;
+    font-size: clamp(18px, 2.8vw, 22px);
+    line-height: 1.25;
   }
 
   .hero-copy,
@@ -2433,6 +2480,7 @@ section {
     width: min(100%, 300px);
     max-height: 360px;
     margin-left: 0;
+    margin-inline: auto;
   }
 
   .steps,
@@ -2443,12 +2491,40 @@ section {
   }
 
   .process-head h2 {
-    font-size: 36px;
+    font-size: clamp(28px, 5vw, 36px);
   }
 
   .work-copy {
     min-height: 0;
     padding-block: var(--space-6);
+  }
+
+  .stay-band {
+    padding-block: clamp(40px, 7vw, 72px);
+  }
+
+  .stay-wrap {
+    gap: clamp(28px, 5vw, 48px);
+  }
+
+  .stay-band .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 2.5vw, 16px);
+    justify-items: center;
+  }
+
+  .stay-band .stat {
+    max-width: 160px;
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .order-band {
+    padding-block: clamp(36px, 6vw, 64px);
+  }
+
+  .order-band .brief-wrap {
+    max-width: 100%;
   }
 }
 
@@ -2459,18 +2535,20 @@ section {
   }
 
   .hero h1 {
-    font-size: 44px;
-    line-height: 48px;
+    font-size: clamp(34px, 9vw, 44px);
+    line-height: 1.08;
   }
 
   .panel a {
-    height: 44px;
-    font-size: 13px;
+    min-height: 44px;
+    font-size: 14px;
     line-height: 20px;
   }
 
   .hero-support {
     margin-top: var(--space-4);
+    max-width: min(100%, 320px);
+    margin-inline: auto;
   }
 
   .hero-bg::after {
@@ -2481,6 +2559,9 @@ section {
     margin-top: var(--space-4);
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
+    width: min(100%, 320px);
+    margin-inline: auto;
   }
 
   .hero .btn,
@@ -2488,18 +2569,19 @@ section {
   .btn-lg,
   .btn-sm {
     height: 44px;
+    min-height: 44px;
     padding-inline: 16px;
     font-size: 14px;
   }
 
   .title,
   .watchword {
-    font-size: 24px;
-    line-height: 28px;
+    font-size: clamp(22px, 5.6vw, 24px);
+    line-height: 1.2;
   }
 
   .watchword {
-    line-height: 32px;
+    max-width: 14em;
   }
 
   .card-title {
@@ -2512,9 +2594,14 @@ section {
     margin-bottom: var(--space-5);
   }
 
+  .band-head .support {
+    max-width: 36em;
+  }
+
   .step {
-    padding: var(--space-4);
-    gap: var(--space-3);
+    padding: 14px;
+    gap: 10px;
+    border-radius: 12px;
   }
 
   .step p,
@@ -2525,12 +2612,12 @@ section {
   }
 
   .hero .support {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 13px;
+    line-height: 19px;
   }
 
   .glass-stage {
-    padding: 28px var(--gutter);
+    padding: clamp(20px, 4vw, 28px) var(--gutter);
     background-attachment: scroll;
   }
 
@@ -2539,11 +2626,11 @@ section {
   }
 
   .glass-panel {
-    border-radius: 20px;
+    border-radius: 18px;
   }
 
-  .hero-support {
-    max-width: 280px;
+  .glass-panel .container {
+    width: min(100% - 24px, var(--content-w));
   }
 
   .stat {
@@ -2553,15 +2640,20 @@ section {
   }
 
   .stay-band .stat {
-    max-width: 180px;
+    max-width: 148px;
     aspect-ratio: 1;
     min-height: 0;
-    padding: 16px 12px;
+    padding: 14px 10px;
+  }
+
+  .stay-band .stat-label {
+    font-size: 12px;
+    line-height: 16px;
   }
 
   .stat-figure {
-    font-size: 28px;
-    line-height: 32px;
+    font-size: clamp(24px, 7vw, 28px);
+    line-height: 1.1;
   }
 
   .identity,
@@ -2571,30 +2663,55 @@ section {
 
   .steps,
   .offer,
-  .ledger,
   .process-grid,
   .serve-board,
   .supply-track.is-still .supply-set {
     grid-template-columns: 1fr;
   }
 
+  .stay-band .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .serve-board {
-    --serve-h: 336px;
+    --serve-h: min(320px, 72vw);
   }
 
   .process-head h2 {
-    font-size: 32px;
-    line-height: 34px;
+    font-size: clamp(26px, 7vw, 32px);
+    line-height: 1.1;
   }
 
   .process-head p {
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .process-grid {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .process-card {
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  .hero-copy,
+  .hero-grid {
+    overflow: hidden;
+    max-width: 100%;
   }
 
   .pair,
   .reviews {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .say-card {
+    padding: 12px 12px 14px;
+    border-radius: 16px;
   }
 
   .step .review-quote {
@@ -2603,20 +2720,25 @@ section {
   }
 
   .file-row > .btn,
-  .brief-wrap .btn {
-    margin-top: var(--space-4);
+  .brief-wrap .btn,
+  .order-form .btn {
+    margin-top: var(--space-3);
     width: 100%;
+    min-height: 48px;
   }
 
   .input,
   .file-face {
     height: 44px;
-    font-size: 14px;
+    min-height: 44px;
+    font-size: 16px;
+    padding-inline: 14px;
   }
 
   .textarea {
-    min-height: 88px;
-    font-size: 14px;
+    min-height: 96px;
+    font-size: 16px;
+    padding: 12px 14px;
   }
 
   .field-label,
@@ -2627,8 +2749,74 @@ section {
     font-size: 13px;
   }
 
+  .order-card {
+    border-radius: 16px;
+  }
+
+  .order-intro {
+    padding: 16px 14px 18px;
+    gap: 12px;
+  }
+
+  .order-form {
+    padding: 16px 14px 18px;
+  }
+
+  .order-person {
+    max-width: none;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .order-person strong {
+    font-size: 17px;
+    line-height: 22px;
+  }
+
+  .order-portrait {
+    min-height: 160px;
+  }
+
+  .order-portrait img {
+    width: min(100%, 240px);
+    max-height: 240px;
+  }
+
+  .order-pill {
+    min-height: 44px;
+    height: auto;
+    padding-block: 10px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+
+  .order-pills {
+    gap: 8px;
+  }
+
+  .order-ask {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .order-chips {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .order-chip {
+    min-height: 40px;
+    height: auto;
+    padding-block: 8px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .order-line {
+    font-size: clamp(22px, 6.5vw, 26px);
+  }
+
   .work-list {
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .work-copy {
@@ -2644,16 +2832,16 @@ section {
   }
 
   .photo-hero {
-    width: min(100%, 260px);
-    max-height: 300px;
+    width: min(100%, 240px);
+    max-height: 280px;
   }
 
   .reel-card {
-    width: 220px;
+    width: min(220px, 68vw);
   }
 
   .reel-card img {
-    height: 280px;
+    height: min(280px, 78vw);
   }
 
   .reel.is-still .reel-set {
@@ -2664,6 +2852,7 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: stretch;
     row-gap: var(--grid-gap);
+    column-gap: var(--grid-gap);
   }
 
   .partner-cell {
@@ -2679,7 +2868,8 @@ section {
   .footer {
     margin-top: 0;
     padding-top: 0;
-    min-height: 360px;
+    min-height: 320px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .footer-top {
@@ -2687,6 +2877,7 @@ section {
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-4);
+    padding-inline: max(0px, env(safe-area-inset-left, 0px)) max(0px, env(safe-area-inset-right, 0px));
   }
 
   .footer-cols {
@@ -2699,6 +2890,12 @@ section {
     gap: 8px;
   }
 
+  .footer-col a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .footer-email {
     top: 22%;
     text-align: right;
@@ -2708,20 +2905,29 @@ section {
     margin: 0;
     font-size: 19.5cqi;
   }
+
+  .sent-dialog {
+    width: min(100% - 28px, 420px);
+    padding: 22px 18px;
+  }
 }
 
 @media (max-width: 480px) {
   .hero h1 {
-    font-size: 36px;
-    line-height: 40px;
+    font-size: clamp(30px, 9.5vw, 36px);
+    line-height: 1.08;
+  }
+
+  .hero .btn-row {
+    width: 100%;
   }
 
   .reel-card {
-    width: 200px;
+    width: min(200px, 72vw);
   }
 
   .reel-card img {
-    height: 250px;
+    height: min(250px, 78vw);
   }
 
   .reel.is-still .reel-set {
@@ -2730,12 +2936,8 @@ section {
 
   .title,
   .watchword {
-    font-size: 20px;
-    line-height: 24px;
-  }
-
-  .watchword {
-    line-height: 28px;
+    font-size: clamp(18px, 5.5vw, 20px);
+    line-height: 1.25;
   }
 
   .card-title {
@@ -2744,13 +2946,22 @@ section {
   }
 
   .stat-figure {
-    font-size: 24px;
-    line-height: 28px;
+    font-size: clamp(20px, 6.5vw, 24px);
+    line-height: 1.1;
+  }
+
+  .stay-band .stat {
+    max-width: 132px;
+    padding: 12px 8px;
+  }
+
+  .stay-band .ledger {
+    gap: 10px;
   }
 
   .photo-hero {
-    width: min(100%, 220px);
-    max-height: 260px;
+    width: min(100%, 200px);
+    max-height: 240px;
   }
 
   .partner-grid {
@@ -2758,12 +2969,72 @@ section {
   }
 
   .panel {
-    padding-inline: var(--gutter);
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+      max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+
+  .order-intro,
+  .order-form {
+    padding: 14px 12px 16px;
+  }
+
+  .order-portrait {
+    min-height: 140px;
+  }
+
+  .order-portrait img {
+    width: min(100%, 200px);
+    max-height: 200px;
+  }
+
+  .order-ask {
+    font-size: clamp(20px, 6.2vw, 24px);
+  }
+
+  .order-chips {
+    gap: 6px;
+  }
+
+  .order-chip {
+    min-height: 38px;
+    padding-inline: 11px;
+    font-size: 12px;
   }
 
   .footer-top {
     flex-wrap: wrap;
     row-gap: var(--space-3);
+  }
+
+  .steps,
+  .offer,
+  .process-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .stay-band .stat {
+    max-width: 118px;
+    padding: 10px 6px;
+  }
+
+  .stay-band .stat-label {
+    font-size: 11px;
+  }
+
+  .order-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .partner-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 8px;
   }
 }
 
