@@ -20,7 +20,7 @@ type Props = {
   busy?: boolean
   lockWidth?: number
   children: React.ReactNode
-  onClick?: () => void
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void
 }
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(

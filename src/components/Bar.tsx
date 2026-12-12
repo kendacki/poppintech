@@ -72,6 +72,22 @@ export function Bar() {
     }
   }, [open])
 
+  const goToOrder = (event: React.MouseEvent<HTMLElement>) => {
+    event.preventDefault()
+    setOpen(false)
+    const target = document.getElementById('brief')
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+      if (location.hash !== '#brief') {
+        window.history.pushState(null, '', '/#brief')
+      }
+      return
+    }
+    window.location.assign('/#brief')
+  }
+
   return (
     <motion.header
       ref={barRef}
@@ -102,7 +118,7 @@ export function Bar() {
         </motion.nav>
         <div className="bar-actions">
           <span className="bar-order">
-            <Button to="/#brief" size="md">
+            <Button href="/#brief" size="md" onClick={goToOrder}>
               Order Now
             </Button>
           </span>
@@ -132,7 +148,7 @@ export function Bar() {
             </motion.a>
           ))}
           <motion.div variants={pick(reduce, fade)}>
-            <Button to="/#brief" size="md">
+            <Button href="/#brief" size="md" onClick={goToOrder}>
               Order Now
             </Button>
           </motion.div>

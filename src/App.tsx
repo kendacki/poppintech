@@ -9,14 +9,27 @@ function ScrollManager() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    if (hash) {
-      const target = document.querySelector(hash)
-      if (target) {
-        target.scrollIntoView()
-        return
-      }
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
     }
-    window.scrollTo(0, 0)
+
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    const scrollToHash = () => {
+      const target = document.getElementById(id)
+      if (!target) return false
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      return true
+    }
+
+    if (scrollToHash()) return
+
+    const retryA = window.setTimeout(scrollToHash, 50)
+    const retryB = window.setTimeout(scrollToHash, 200)
+    return () => {
+      window.clearTimeout(retryA)
+      window.clearTimeout(retryB)
+    }
   }, [pathname, hash])
 
   return null
