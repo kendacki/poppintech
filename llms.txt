@@ -15,7 +15,7 @@ Contact: hello@poppintech.com
 - [What our clients say](https://poppintech.com/#reviews): Notes from Adaeze Okonkwo (school administrator, Enugu), Ibrahim Suleiman (clinic manager, Kano), Ama Serwaa (office lead, Accra), and Tunde Adebayo (founder, Lagos).
 - [Some previous clients](https://poppintech.com/#partners): Mixta Africa, Uridium Technologies, inq., AviTech, Aviat Networks, and Sahara Group.
 - [Place an order](https://poppintech.com/#brief): A form for name, email, phone, company or organisation, what is being ordered, the order itself, and an optional PDF, PNG, or XLSX list. Submissions, including the attachment, are emailed to hello@poppintech.com. The site says a reply should come within 15 minutes.
-- [Privacy](https://poppintech.com/privacy): Details sent with a request stay with that request so Poppintech can quote and deliver. They are not sold. Deletion requests go to the footer email.
+- [Privacy](https://poppintech.com/privacy): Full Privacy Policy covering information collection and use, log data, cookies, service providers, security, third-party links, retention and deletion, and contact at hello@poppintech.com. Details sent with a request stay with that request so Poppintech can quote and deliver. They are not sold.
 
 ## How buying works
 
