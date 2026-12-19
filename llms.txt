@@ -4,7 +4,7 @@
 
 Poppintech helps a buyer state a need, receive advice on equipment that fits the work and the software, get one readable quotation, and have the items checked and followed through to delivery. One laptop for a person, an upgrade for an office, or a bulk order for a school, a hospital, or a firm are all in scope. The watchword is “Your technology procurement partner.” The line used with it is “Clear advice, a readable quotation, and delivery you can follow until it arrives.”
 
-Contact: hello@poppintechs.com
+Contact: procurement@poppintechs.com
 
 ## Pages
 
@@ -14,8 +14,8 @@ Contact: hello@poppintechs.com
 - [Who we serve](https://poppintechs.com/#clients): Individuals, and offices and organisations.
 - [What our clients say](https://poppintechs.com/#reviews): Notes from Adaeze Okonkwo (school administrator, Enugu), Ibrahim Suleiman (clinic manager, Kano), Ama Serwaa (office lead, Accra), and Tunde Adebayo (founder, Lagos).
 - [Some previous clients](https://poppintechs.com/#partners): Mixta Africa, Uridium Technologies, inq., AviTech, Aviat Networks, and Sahara Group.
-- [Place an order](https://poppintechs.com/#brief): A form for name, email, phone, company or organisation, what is being ordered, the order itself, and an optional PDF, PNG, or XLSX list. Submissions, including the attachment, are emailed to hello@poppintechs.com. The site says a reply should come within 15 minutes.
-- [Privacy](https://poppintechs.com/privacy): Full Privacy Policy covering information collection and use, log data, cookies, service providers, security, third-party links, retention and deletion, and contact at hello@poppintechs.com. Details sent with a request stay with that request so Poppintech can quote and deliver. They are not sold.
+- [Place an order](https://poppintechs.com/#brief): A form for name, email, phone, company or organisation, what is being ordered, the order itself, and an optional PDF, PNG, or XLSX list. Submissions, including the attachment, are emailed to procurement@poppintechs.com. The site says a reply should come within 15 minutes.
+- [Privacy](https://poppintechs.com/privacy): Full Privacy Policy covering information collection and use, log data, cookies, service providers, security, third-party links, retention and deletion, and contact at procurement@poppintechs.com. Details sent with a request stay with that request so Poppintech can quote and deliver. They are not sold.
 
 ## How buying works
 
@@ -35,4 +35,4 @@ Contact: hello@poppintechs.com
 - Quotations are sent before payment, and the same quotation is the one the order follows.
 - The service covers Nigeria, and the stated vision includes businesses across Nigeria and beyond.
 - The public site does not publish prices, stock counts, or delivery-time guarantees beyond staying with the order until it arrives.
-- To start, use Request a quote on the site or email hello@poppintechs.com.
+- To start, use Request a quote on the site or email procurement@poppintechs.com.

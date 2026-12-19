@@ -143,8 +143,8 @@ export function BriefForm() {
       <aside className="order-intro">
         <div className="order-intro-top">
           <div className="order-pills">
-            <a className="order-pill" href="mailto:hello@poppintechs.com">
-              hello@poppintechs.com
+            <a className="order-pill" href="mailto:procurement@poppintechs.com">
+              procurement@poppintechs.com
             </a>
             <button type="button" className="order-pill" onClick={() => document.getElementById('name')?.focus()}>
               Place an order
