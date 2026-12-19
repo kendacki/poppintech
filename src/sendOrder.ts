@@ -1,4 +1,4 @@
-const inbox = 'hello@poppintech.com'
+const inbox = 'hello@poppintechs.com'
 
 export type OrderMail = {
   name: string
@@ -51,7 +51,7 @@ export async function sendOrder(order: OrderMail) {
   const message = payload?.message ?? ''
   if (/activation/i.test(message)) {
     throw new Error(
-      'Open the activation email sent to hello@poppintech.com and confirm it once. Then send the order again.',
+      'Open the activation email sent to hello@poppintechs.com and confirm it once. Then send the order again.',
     )
   }
   throw new Error('The order did not go through. Please try again.')

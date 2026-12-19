@@ -31,9 +31,9 @@ export function Footer() {
           </nav>
         </motion.div>
       </motion.div>
-      <motion.a className="footer-email" href="mailto:hello@poppintech.com" variants={pick(reduce, fade)}>
+      <motion.a className="footer-email" href="mailto:hello@poppintechs.com" variants={pick(reduce, fade)}>
         <Icon name="mail" size="sm" />
-        hello@poppintech.com
+        hello@poppintechs.com
       </motion.a>
       <motion.p
         className="wordmark"

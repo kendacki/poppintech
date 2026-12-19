@@ -49,7 +49,7 @@ const sections = [
     title: 'Retention and deletion',
     body: [
       'We keep order and quotation details for as long as needed to complete your request, support delivery, and meet basic business or legal records needs.',
-      'If you want personal information related to a request deleted, email hello@poppintech.com and we will handle it as soon as reasonably possible, unless we must keep it for a lawful reason.',
+      'If you want personal information related to a request deleted, email hello@poppintechs.com and we will handle it as soon as reasonably possible, unless we must keep it for a lawful reason.',
     ],
   },
   {
@@ -61,7 +61,7 @@ const sections = [
   {
     title: 'Contact Us',
     body: [
-      'If you have questions about this Privacy Policy, contact us at hello@poppintech.com.',
+      'If you have questions about this Privacy Policy, contact us at hello@poppintechs.com.',
     ],
   },
 ]
