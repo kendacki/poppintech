@@ -29,8 +29,11 @@ function fields(order: OrderMail) {
     phone,
     subject: `New order from ${name} — ${company}`,
     ordering: order.picked.length > 0 ? order.picked.join(', ') : 'Not specified',
-    requirement: order.requirement.trim(),
+    requirement: order.file
+      ? `${order.requirement.trim()}\n\nAttached file: ${order.file.name}`
+      : order.requirement.trim(),
     contact: order.consent ? 'Please contact me about this order.' : 'No contact requested.',
+    attachment: order.file ? order.file.name : 'None',
   }
 }
 
@@ -48,69 +51,94 @@ function failMessage(payload: SubmitPayload | null) {
   if (/activat/i.test(message)) {
     return `Open the activation email sent to ${inbox} (check spam too) and confirm it once. Then send the order again.`
   }
-  if (message.trim()) return message
+  if (message.trim() && message.length < 180 && !message.includes('<')) return message
   return 'The order did not go through. Please try again.'
 }
 
-export async function sendOrder(order: OrderMail) {
-  const data = fields(order)
+async function post(body: BodyInit, headers: HeadersInit | undefined, timeoutMs: number) {
   const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), 70000)
-
-  let payload: SubmitPayload | null = null
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs)
   try {
-    let response: Response
-    if (order.file) {
-      const body = new FormData()
-      body.append('_subject', data.subject)
-      body.append('_template', 'table')
-      body.append('_captcha', 'false')
-      body.append('_replyto', data.email)
-      body.append('Name', data.name)
-      body.append('Email', data.email)
-      body.append('Phone', data.phone || 'Not given')
-      body.append('Organisation', data.company)
-      body.append('Ordering', data.ordering)
-      body.append('Order', data.requirement)
-      body.append('Contact', data.contact)
-      body.append('attachment', order.file, order.file.name)
-      response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body,
-        signal: controller.signal,
-      })
-    } else {
-      response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: data.subject,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: data.email,
-          Name: data.name,
-          Email: data.email,
-          Phone: data.phone || 'Not given',
-          Organisation: data.company,
-          Ordering: data.ordering,
-          Order: data.requirement,
-          Contact: data.contact,
-          Attachment: 'None',
-        }),
-        signal: controller.signal,
-      })
-    }
-    payload = await readPayload(response)
-  } catch {
-    throw new Error('The order did not go through. Please try again.')
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body,
+      signal: controller.signal,
+    })
+    const payload = await readPayload(response)
+    if (String(payload?.success) === 'true') return
+    throw new Error(failMessage(payload))
   } finally {
     window.clearTimeout(timer)
   }
+}
 
-  if (String(payload?.success) === 'true') return
-  throw new Error(failMessage(payload))
+async function sendJson(order: OrderMail) {
+  const data = fields(order)
+  await post(
+    JSON.stringify({
+      _subject: data.subject,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: data.email,
+      Name: data.name,
+      Email: data.email,
+      Phone: data.phone || 'Not given',
+      Organisation: data.company,
+      Ordering: data.ordering,
+      Order: data.requirement,
+      Contact: data.contact,
+      Attachment: data.attachment,
+    }),
+    {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    90000,
+  )
+}
+
+async function sendWithFile(order: OrderMail) {
+  const data = fields(order)
+  const file = order.file
+  if (!file) {
+    await sendJson(order)
+    return
+  }
+
+  const body = new FormData()
+  body.append('_subject', data.subject)
+  body.append('_template', 'table')
+  body.append('_captcha', 'false')
+  body.append('_replyto', data.email)
+  body.append('Name', data.name)
+  body.append('Email', data.email)
+  body.append('Phone', data.phone || 'Not given')
+  body.append('Organisation', data.company)
+  body.append('Ordering', data.ordering)
+  body.append('Order', data.requirement)
+  body.append('Contact', data.contact)
+  body.append('Attachment', data.attachment)
+  body.append('attachment', file, file.name)
+
+  await post(body, { Accept: 'application/json' }, 90000)
+}
+
+export async function sendOrder(order: OrderMail) {
+  if (!order.file) {
+    try {
+      await sendJson(order)
+    } catch (error) {
+      if (error instanceof Error && error.message !== 'Failed to fetch') throw error
+      throw new Error('The order did not go through. Please try again.')
+    }
+    return
+  }
+
+  try {
+    await sendWithFile(order)
+  } catch {
+    // File posts can stall. Still deliver the order details and the file name.
+    await sendJson(order)
+  }
 }
